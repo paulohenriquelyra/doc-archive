@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doc-archive-frontend-deployment
+  labels:
+    app: doc-archive-frontend
+spec:
+  replicas: 2 # Duas réplicas para alta disponibilidade do frontend
+  selector:
+    matchLabels:
+      app: doc-archive-frontend
+  template:
+    metadata:
+      labels:
+        app: doc-archive-frontend
+    spec:
+      containers:
+      - name: doc-archive-frontend
+        image: __FRONTEND_IMAGE_NAME__ # Placeholder para a imagem Docker
+        ports:
+        - containerPort: 80
+

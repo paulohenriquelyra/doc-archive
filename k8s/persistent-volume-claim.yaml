@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: doc-archive-pvc
+  labels:
+    app: doc-archive
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi # Solicita 5GB de armazenamento. Ajuste conforme necessário.
+

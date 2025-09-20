@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doc-archive-backend-deployment
+  labels:
+    app: doc-archive-backend
+spec:
+  replicas: 1 # Começamos com 1 réplica para o backend
+  selector:
+    matchLabels:
+      app: doc-archive-backend
+  template:
+    metadata:
+      labels:
+        app: doc-archive-backend
+    spec:
+      containers:
+      - name: doc-archive-backend
+        image: __BACKEND_IMAGE_NAME__ # Placeholder para a imagem Docker
+        ports:
+        - containerPort: 5000
+        volumeMounts:
+        - name: doc-archive-storage
+          mountPath: /data # Monta o volume no diretório /data
+      volumes:
+      - name: doc-archive-storage
+        persistentVolumeClaim:
+          claimName: doc-archive-pvc # Usa o PVC criado anteriormente
+

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: doc-archive-frontend-service
+  labels:
+    app: doc-archive-frontend
+spec:
+  type: NodePort # Expõe o serviço externamente através de uma porta no nó
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30088 # Porta para acessar a aplicação. Pode ser ajustada.
+  selector:
+    app: doc-archive-frontend
+
